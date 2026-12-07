@@ -1,0 +1,13 @@
+﻿Which NOAA dataset(s) and cloud tools were used?
+ - I used NOAA National Weather Service API to retrieve weather forecasts along with the Open-Meteo Geocoding API to convert city names int geographical 
+   coordinates. The cloud tools that I used were Microsoft azure as my database and pushed my code to GitHub.
+
+By Using NOAA weather data what did you learn?
+ - I learned how to retrieve weather information from an external API and use it in a web application to generate customized song recommendations based 
+   on conditions such as rain, snow, sunshine, and storms
+
+In your application, were you able to utilize any entrepreneurial opportunities (e.g., using weather data to dynamically suggest products, services, or 
+content)?
+ - Yes, my project provides personalized music recommendations based on weather conditions. This idea could be integrated with music streaming platforms 
+   (like Spotify, Apple Music, or YouTube) to create customized playlists based on a user’s location.
+
