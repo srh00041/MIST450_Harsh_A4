@@ -1,0 +1,303 @@
+﻿@model List<Song>
+
+
+<div class="d-flex justify-content-between align-items-center mb-2">
+
+    <h1 class="mb-0">Songs</h1>
+
+    <div class="d-flex gap-2">
+        <button type="submit" class="btn btn-primary">Apply Filters</button>
+
+        <a asp-controller="Song" asp-action="Index" class="btn btn-secondary">Clear All Filters</a>
+    </div>
+
+</div>
+
+<form asp-action="Index" method="get">
+
+    <table class="table table-bordered table-striped">
+        <thead>
+            <tr>
+
+                <!-- SONG TITLE FILTER -->
+                <th>
+                    <div class="dropdown">
+                        <button class="btn btn-light btn-sm dropdown-toggle" type="button" data-bs-toggle="dropdown">Song Name</button>
+
+                        <div class="dropdown-menu p-3" style="min-width:230px;">
+
+                            <strong>Sort</strong>
+
+                            <a class="dropdown-item"
+                               asp-action="Index"
+                               asp-route-sortOrder="title_asc"
+                               asp-route-searchTerm="@ViewData["searchTerm"]"
+                               asp-route-artistName="@ViewData["artistName"]"
+                               asp-route-releasedAfter="@ViewData["releasedAfter"]"
+                               asp-route-releasedBefore="@ViewData["releasedBefore"]"
+                               asp-route-Genre="@ViewData["Genre"]"
+                               asp-route-minLength="@ViewData["minLength"]"
+                               asp-route-maxLength="@ViewData["maxLength"]">
+                                Sort A to Z
+                            </a>
+
+                            <a class="dropdown-item"
+                               asp-action="Index"
+                               asp-route-sortOrder="title_desc"
+                               asp-route-searchTerm="@ViewData["searchTerm"]"
+                               asp-route-artistName="@ViewData["artistName"]"
+                               asp-route-releasedAfter="@ViewData["releasedAfter"]"
+                               asp-route-releasedBefore="@ViewData["releasedBefore"]"
+                               asp-route-Genre="@ViewData["Genre"]"
+                               asp-route-minLength="@ViewData["minLength"]"
+                               asp-route-maxLength="@ViewData["maxLength"]">
+                                Sort Z to A
+                            </a>
+
+                            <hr />
+
+                            <strong>Filter by Title</strong>
+                            <input type="text" name="searchTerm" value="@ViewData["searchTerm"]" class="form-control mb-2" placeholder="Search title..." />
+
+                            <button type="submit" class="btn btn-primary btn-sm">Apply Filter</button>
+                        </div>
+                    </div>
+                </th>
+
+
+                <!-- ARTIST FILTER -->
+                <th>
+                    <div class="dropdown">
+                        <button class="btn btn-light btn-sm dropdown-toggle" type="button" data-bs-toggle="dropdown">Artist</button>
+
+                        <div class="dropdown-menu p-3" style="min-width:230px;">
+
+                            <strong>Sort</strong>
+
+                            <a class="dropdown-item"
+                               asp-action="Index"
+                               asp-route-sortOrder="artist_asc"
+                               asp-route-searchTerm="@ViewData["searchTerm"]"
+                               asp-route-artistName="@ViewData["artistName"]"
+                               asp-route-releasedAfter="@ViewData["releasedAfter"]"
+                               asp-route-releasedBefore="@ViewData["releasedBefore"]"
+                               asp-route-Genre="@ViewData["Genre"]"
+                               asp-route-minLength="@ViewData["minLength"]"
+                               asp-route-maxLength="@ViewData["maxLength"]">
+                                Sort A to Z
+                            </a>
+
+                            <a class="dropdown-item"
+                               asp-action="Index"
+                               asp-route-sortOrder="artist_desc"
+                               asp-route-searchTerm="@ViewData["searchTerm"]"
+                               asp-route-artistName="@ViewData["artistName"]"
+                               asp-route-releasedAfter="@ViewData["releasedAfter"]"
+                               asp-route-releasedBefore="@ViewData["releasedBefore"]"
+                               asp-route-Genre="@ViewData["Genre"]"
+                               asp-route-minLength="@ViewData["minLength"]"
+                               asp-route-maxLength="@ViewData["maxLength"]">
+                                Sort Z to A
+                            </a>
+
+                            <hr />
+
+                            <strong>Filter by Artist</strong>
+                            <input type="text" name="artistName" value="@ViewData["artistName"]" class="form-control mb-2" placeholder="Search artist..." />
+
+                            <button type="submit" class="btn btn-primary btn-sm">Apply Filter</button>
+                        </div>
+                    </div>
+                </th>
+
+
+                <!-- RELEASE YEAR FILTER -->
+                <th>
+                    <div class="dropdown">
+                        <button class="btn btn-light btn-sm dropdown-toggle" type="button" data-bs-toggle="dropdown">Release Year</button>
+
+                        <div class="dropdown-menu p-3" style="min-width:230px;">
+
+                            <strong>Sort</strong>
+
+                            <a class="dropdown-item"
+                               asp-action="Index"
+                               asp-route-sortOrder="year_asc"
+                               asp-route-searchTerm="@ViewData["searchTerm"]"
+                               asp-route-artistName="@ViewData["artistName"]"
+                               asp-route-releasedAfter="@ViewData["releasedAfter"]"
+                               asp-route-releasedBefore="@ViewData["releasedBefore"]"
+                               asp-route-Genre="@ViewData["Genre"]"
+                               asp-route-minLength="@ViewData["minLength"]"
+                               asp-route-maxLength="@ViewData["maxLength"]">
+                                Oldest to Newest
+                            </a>
+
+                            <a class="dropdown-item"
+                               asp-action="Index"
+                               asp-route-sortOrder="year_desc"
+                               asp-route-searchTerm="@ViewData["searchTerm"]"
+                               asp-route-artistName="@ViewData["artistName"]"
+                               asp-route-releasedAfter="@ViewData["releasedAfter"]"
+                               asp-route-releasedBefore="@ViewData["releasedBefore"]"
+                               asp-route-Genre="@ViewData["Genre"]"
+                               asp-route-minLength="@ViewData["minLength"]"
+                               asp-route-maxLength="@ViewData["maxLength"]">
+                                Newest to Oldest
+                            </a>
+
+                            <hr />
+
+                            <strong>Filter by Year</strong>
+
+                            <label>Released After</label>
+                            <input type="number" name="releasedAfter" value="@ViewData["releasedAfter"]" class="form-control mb-2" />
+
+                            <label>Released Before</label>
+                            <input type="number" name="releasedBefore" value="@ViewData["releasedBefore"]" class="form-control mb-2" />
+
+                            <button type="submit" class="btn btn-primary btn-sm">Apply Filter</button>
+                        </div>
+                    </div>
+                </th>
+
+
+                <!-- GENRE FILTER -->
+                <th>
+                    <div class="dropdown">
+                        <button class="btn btn-light btn-sm dropdown-toggle" type="button" data-bs-toggle="dropdown">Genre</button>
+
+                        <div class="dropdown-menu p-3" style="min-width:230px;">
+
+                            <strong>Sort</strong>
+
+                            <a class="dropdown-item"
+                               asp-action="Index"
+                               asp-route-sortOrder="genre_asc"
+                               asp-route-searchTerm="@ViewData["searchTerm"]"
+                               asp-route-artistName="@ViewData["artistName"]"
+                               asp-route-releasedAfter="@ViewData["releasedAfter"]"
+                               asp-route-releasedBefore="@ViewData["releasedBefore"]"
+                               asp-route-Genre="@ViewData["Genre"]"
+                               asp-route-minLength="@ViewData["minLength"]"
+                               asp-route-maxLength="@ViewData["maxLength"]">
+                                Sort A to Z
+                            </a>
+
+                            <a class="dropdown-item"
+                               asp-action="Index"
+                               asp-route-sortOrder="genre_desc"
+                               asp-route-searchTerm="@ViewData["searchTerm"]"
+                               asp-route-artistName="@ViewData["artistName"]"
+                               asp-route-releasedAfter="@ViewData["releasedAfter"]"
+                               asp-route-releasedBefore="@ViewData["releasedBefore"]"
+                               asp-route-Genre="@ViewData["Genre"]"
+                               asp-route-minLength="@ViewData["minLength"]"
+                               asp-route-maxLength="@ViewData["maxLength"]">
+                                Sort Z to A
+                            </a>
+
+                            <hr />
+
+                            <strong>Filter by Genre</strong>
+
+                            <select name="Genre" class="form-select mb-2">
+                                <option value="">All Genres</option>
+                                <option value="Pop">Pop</option>
+                                <option value="Country">Country</option>
+                                <option value="Rock">Rock</option>
+                                <option value="Jazz">Jazz</option>
+                                <option value="Hip-Hop">Hip-Hop</option>
+                                <option value="Classical">Classical</option>
+                            </select>
+
+                            <button type="submit" class="btn btn-primary btn-sm">Apply Filter</button>
+                        </div>
+                    </div>
+                </th>
+
+
+                <!-- SONG LENGTH FILTER -->
+                <th>
+                    <div class="dropdown">
+                        <button class="btn btn-light btn-sm dropdown-toggle" type="button" data-bs-toggle="dropdown">Song Length</button>
+
+                        <div class="dropdown-menu p-3" style="min-width:230px;">
+
+                            <strong>Sort</strong>
+
+                            <a class="dropdown-item"
+                               asp-action="Index"
+                               asp-route-sortOrder="length_asc"
+                               asp-route-searchTerm="@ViewData["searchTerm"]"
+                               asp-route-artistName="@ViewData["artistName"]"
+                               asp-route-releasedAfter="@ViewData["releasedAfter"]"
+                               asp-route-releasedBefore="@ViewData["releasedBefore"]"
+                               asp-route-Genre="@ViewData["Genre"]"
+                               asp-route-minLength="@ViewData["minLength"]"
+                               asp-route-maxLength="@ViewData["maxLength"]">
+                                Shortest to Longest
+                            </a>
+
+                            <a class="dropdown-item"
+                               asp-action="Index"
+                               asp-route-sortOrder="length_desc"
+                               asp-route-searchTerm="@ViewData["searchTerm"]"
+                               asp-route-artistName="@ViewData["artistName"]"
+                               asp-route-releasedAfter="@ViewData["releasedAfter"]"
+                               asp-route-releasedBefore="@ViewData["releasedBefore"]"
+                               asp-route-Genre="@ViewData["Genre"]"
+                               asp-route-minLength="@ViewData["minLength"]"
+                               asp-route-maxLength="@ViewData["maxLength"]">
+                                Longest to Shortest
+                            </a>
+
+                            <hr />
+
+                            <strong>Filter by Length (Seconds)</strong>
+
+                            <label>Minimum Length</label>
+                            <input type="number" name="minLength" value="@ViewData["minLength"]" class="form-control mb-2" />
+
+                            <label>Maximum Length</label>
+                            <input type="number" name="maxLength" value="@ViewData["maxLength"]" class="form-control mb-2" />
+
+                            <button type="submit" class="btn btn-primary btn-sm">Apply Filter</button>
+                        </div>
+                    </div>
+                </th>
+
+                <th>Actions</th>
+
+            </tr>
+        </thead>
+
+        <tbody>
+
+            @foreach (var sg in Model)
+            {
+                <tr>
+                    <td>@sg.Title</td>
+                    <td>@sg.Artist</td>
+                    <td>@sg.ReleaseYear</td>
+                    <td>@sg.Genre</td>
+                    <td>@TimeSpan.FromSeconds(sg.Length).ToString(@"m\:ss")</td>
+
+                    <td>
+                        <a asp-controller="Song" asp-action="Details"asp-route-id="@sg.Id">View Details</a> |
+                        <a asp-controller="Song" asp-action="Edit" asp-route-id="@sg.Id">Edit</a> |
+                        <a asp-controller="Song" asp-action="Delete" asp-route-id="@sg.Id">Delete</a>
+                    </td>
+                </tr>
+            }
+
+        </tbody>
+    </table>
+
+    <div class="container">
+    <div class="text-end">
+        <a asp-controller="Song" asp-action="Create" class="btn btn-primary">Create New Song</a>
+    </div>
+</div>
+
+</form>

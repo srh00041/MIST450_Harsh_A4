@@ -1,0 +1,50 @@
+﻿@model Song
+
+<div class="container card px-5 shadow-lg col-md-8">
+    
+    <h1>Add New Song</h1>
+
+    <form asp-action="Create" method="post">
+
+        <div class="row mb-3">
+            <label asp-for="Title" class="col-md-2 col-form-label"></label>
+            <div class="col-md-10">
+                <input asp-for="Title" class="form-control" />
+            </div>
+        </div>
+
+        <div class="row mb-3">
+            <label asp-for="Artist" class="col-md-2 col-form-label"></label>
+            <div class="col-md-10">
+                <input asp-for="Artist" class="form-control" />
+            </div>
+        </div>
+
+        <div class="row mb-3">
+            <label asp-for="ReleaseYear" class="col-md-2 col-form-label"></label>
+            <div class="col-md-10">
+                <input asp-for="ReleaseYear" class="form-control" />
+            </div>
+        </div>
+
+        <div class="row mb-3">
+            <label asp-for="Genre" class="col-md-2 col-form-label"></label>
+            <div class="col-md-10">
+                <input asp-for="Genre" class="form-control" />
+            </div>
+        </div>
+
+        <div class="row mb-3">
+            <label asp-for="Length" class="col-md-2 col-form-label">Length</label>
+            <div class="col-md-10">
+                <input type="text" name="lengthText" class="form-control"/>
+            </div>
+        </div>
+
+        <div class="mb-3">
+            <button type="submit" class="btn btn-outline-success w-100">Create</button>
+        </div>
+
+    </form>
+</div>
+

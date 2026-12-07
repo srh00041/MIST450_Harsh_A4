@@ -1,0 +1,80 @@
+﻿@model Song
+
+<div class="container card px-5 shadow-lg col-md-8">
+
+    <h1>Edit Song Record</h1>
+
+    <form asp-action="Edit" method="post">
+
+        <input type="hidden" asp-for="Id" />
+
+        <div class="row mb-3">
+
+            <label asp-for="Title" class="col-md-2 col-form-label"></label>
+
+            <div class="col-md-10">
+                <input asp-for="Title" class="col-md-10 form-control" />
+            </div>
+
+        </div>
+
+        <div class="row mb-3">
+
+            <label asp-for="Artist" class="col-md-2 col-form-label"></label>
+
+            <div class="col-md-10">
+                <input asp-for="Artist" class="col-md-10 form-control" />
+            </div>
+
+        </div>
+
+        <div class="row mb-3">
+
+            <label asp-for="ReleaseYear" class="col-md-2 col-form-label"></label>
+
+            <div class="col-md-10">
+                <input asp-for="ReleaseYear" class="col-md-10 form-control" />
+            </div>
+
+        </div>
+
+        <div class="row mb-3">
+
+            <label asp-for="Genre" class="col-md-2 col-form-label"></label>
+
+            <div class="col-md-10">
+                <input asp-for="Genre" class="col-md-10 form-control" />
+            </div>
+
+        </div>
+
+        <div class="row mb-3">
+
+            <label class="col-md-2 col-form-label">Song Length</label>
+
+            <div class="col-md-10">
+
+                <input type="text"
+                   name="lengthText"
+                   value="@TimeSpan.FromSeconds(Model.Length).ToString(@"m\:ss")"
+                   class="col-md-10 form-control"
+                   placeholder="Example: 3:34"
+                   required />
+
+                <span class="text-danger">@Html.ValidationMessage("Length")</span>
+
+            </div>
+
+        </div>
+
+        <div class="mb-3">
+
+            <button type="submit" class="btn btn-outline-success w-100">Update Song Information</button>
+
+        </div>
+
+    </form>
+
+</div>
+
+

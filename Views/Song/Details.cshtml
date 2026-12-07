@@ -1,0 +1,47 @@
+﻿@model Song
+
+<h3>Song Details</h3>
+
+<hr/>
+
+<div>
+    <dl class="row">
+        <dt class="col-md-4">
+                @Html.DisplayNameFor(Model => Model.Title)
+        </dt>
+        <dd class="col-md-8">
+                @Html.DisplayFor(Model => Model.Title)
+        </dd>
+
+        <dt class="col-md-4">
+            @Html.DisplayNameFor(Model => Model.Artist)
+        </dt>
+        <dd class="col-md-8">
+            @Html.DisplayFor(Model => Model.Artist)
+        </dd>
+
+        <dt class="col-md-4">
+            @Html.DisplayNameFor(Model => Model.ReleaseYear)
+        </dt>
+        <dd class="col-md-8">
+            @Html.DisplayFor(Model => Model.ReleaseYear)
+        </dd>
+       
+        <dt class="col-md-4">
+            @Html.DisplayNameFor(Model => Model.Genre)
+        </dt>
+        <dd class="col-md-8">
+            @Html.DisplayFor(Model => Model.Genre)
+        </dd>
+
+        <dt class="col-md-4">
+            @Html.DisplayNameFor(Model => Model.Length)
+        </dt>
+        <dd class="col-md-8">
+            @Model.Duration.ToString(@"m\:ss")
+        </dd>
+
+    </dl>
+</div>
+
+<a asp-controller="Song" asp-action="Index">Back to List of Songs</a>

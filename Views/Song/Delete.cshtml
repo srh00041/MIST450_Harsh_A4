@@ -1,0 +1,76 @@
+﻿@model Song
+
+<div class="container card px-5 shadow-lg col-md-8">
+
+    <h1>Delete Song Record</h1>
+
+    <form asp-action="Delete" method="post">
+
+        <input type="hidden" asp-for="Id" />
+
+        <div class="row mb-3">
+
+            <label asp-for="Title" class="col-md-2 col-form-label"></label>
+
+            <div class="col-md-10">
+                <input asp-for="Title" readonly class="col-md-10 form-control" />
+            </div>
+
+        </div>
+
+        <div class="row mb-3">
+
+            <label asp-for="Artist" class="col-md-2 col-form-label"></label>
+
+            <div class="col-md-10">
+                <input asp-for="Artist" readonly class="col-md-10 form-control" />
+            </div>
+
+        </div>
+
+        <div class="row mb-3">
+
+            <label asp-for="ReleaseYear" class="col-md-2 col-form-label"></label>
+
+            <div class="col-md-10">
+                <input asp-for="ReleaseYear" readonly class="col-md-10 form-control" />
+            </div>
+
+        </div>
+
+        <div class="row mb-3">
+
+            <label asp-for="Genre" class="col-md-2 col-form-label"></label>
+
+            <div class="col-md-10">
+                <input asp-for="Genre" readonly class="col-md-10 form-control" />
+            </div>
+
+        </div>
+
+        <div class="row mb-3">
+
+            <label class="col-md-2 col-form-label">Song Length</label>
+
+            <div class="col-md-10">
+                <input type="text"
+                       value="@TimeSpan.FromSeconds(Model.Length).ToString(@"m\:ss")"
+                       readonly
+                       class="col-md-10 form-control" />
+            </div>
+
+        </div>
+
+        <div class="row mb-3">
+            <div class="col-6">
+                <button type="submit" class="btn btn-danger w-100">Delete Song</button>
+            </div>
+
+            <div class="col-6">
+                <a asp-controller="Song" asp-action="Index" class="btn btn-secondary w-100">Cancel</a>
+            </div>
+        </div>
+
+    </form>
+
+</div>

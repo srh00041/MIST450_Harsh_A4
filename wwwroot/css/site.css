@@ -1,0 +1,328 @@
+/*html {
+  font-size: 14px;
+}
+
+@media (min-width: 768px) {
+  html {
+    font-size: 16px;
+  }
+}
+
+.btn:focus, .btn:active:focus, .btn-link.nav-link:focus, .form-control:focus, .form-check-input:focus {
+  box-shadow: 0 0 0 0.1rem white, 0 0 0 0.25rem #258cfb;
+}
+
+html {
+  position: relative;
+  min-height: 100%;
+}
+
+body {
+  margin-bottom: 60px;
+}
+
+.form-floating > .form-control-plaintext::placeholder, .form-floating > .form-control::placeholder {
+  color: var(--bs-secondary-color);
+  text-align: end;
+}
+
+.form-floating > .form-control-plaintext:focus::placeholder, .form-floating > .form-control:focus::placeholder {
+  text-align: start;
+}*/
+
+
+/* =================================
+   GLOBAL WEBSITE STYLING
+================================= */
+
+:root {
+    --pink: #e8a6b8;
+    --light-pink: #fcecf1;
+    --dark-pink: #c97891;
+    --light-grey: #f4f4f5;
+    --medium-grey: #dedee2;
+    --dark-grey: #55545a;
+    --white: #ffffff;
+}
+
+body {
+    background-color: var(--light-grey);
+    color: var(--dark-grey);
+    font-family: 'Segoe UI', Arial, sans-serif;
+    min-height: 100vh;
+}
+
+/* =================================
+   NAVIGATION BAR
+================================= */
+
+.navbar {
+    background-color: var(--light-pink) !important;
+    border-bottom: 2px solid var(--pink);
+    padding: 15px 25px;
+}
+
+.navbar-brand {
+    color: var(--dark-pink) !important;
+    font-weight: 700;
+    font-size: 1.5rem;
+}
+
+.nav-link {
+    color: var(--dark-grey) !important;
+    font-weight: 500;
+    transition: color 0.2s ease;
+}
+
+    .nav-link:hover {
+        color: var(--dark-pink) !important;
+    }
+
+/* =================================
+   HEADINGS AND TEXT
+================================= */
+
+h1, h2, h3, h4 {
+    color: var(--dark-grey);
+    font-weight: 600;
+}
+
+h1 {
+    margin-bottom: 20px;
+}
+
+p {
+    line-height: 1.6;
+}
+
+/* =================================
+   CARDS AND CONTAINERS
+================================= */
+
+.card {
+    background-color: var(--white);
+    border: 1px solid var(--medium-grey);
+    border-radius: 12px;
+    padding-top: 20px;
+    padding-bottom: 20px;
+    margin-top: 25px;
+    margin-bottom: 25px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06) !important;
+}
+
+.container {
+    padding-top: 15px;
+    padding-bottom: 15px;
+}
+
+/* =================================
+   BUTTONS
+================================= */
+
+.btn-primary {
+    background-color: var(--pink);
+    border-color: var(--pink);
+    color: #ffffff;
+}
+
+    .btn-primary:hover {
+        background-color: var(--dark-pink);
+        border-color: var(--dark-pink);
+        color: #ffffff;
+    }
+
+.btn-secondary {
+    background-color: #a6a6ad;
+    border-color: #a6a6ad;
+    color: #ffffff;
+}
+
+    .btn-secondary:hover {
+        background-color: #85858d;
+        border-color: #85858d;
+        color: #ffffff;
+    }
+
+.btn-success,
+.btn-outline-success {
+    border-color: var(--dark-pink);
+    color: var(--dark-pink);
+}
+
+.btn-success {
+    background-color: var(--dark-pink);
+    color: #ffffff;
+}
+
+    .btn-success:hover,
+    .btn-outline-success:hover {
+        background-color: var(--dark-pink);
+        border-color: var(--dark-pink);
+        color: #ffffff;
+    }
+
+.btn-danger {
+    background-color: #c97891;
+    border-color: #c97891;
+}
+
+    .btn-danger:hover {
+        background-color: #ad5d77;
+        border-color: #ad5d77;
+    }
+
+/* =================================
+   TABLES
+================================= */
+
+.table {
+    background-color: var(--white);
+    border-color: var(--medium-grey);
+    vertical-align: middle;
+}
+
+    .table thead th {
+        background-color: var(--light-pink);
+        color: var(--dark-grey);
+        font-weight: 600;
+        padding: 14px 12px;
+        white-space: nowrap;
+    }
+
+    .table tbody td {
+        padding: 12px;
+    }
+
+.table-striped tbody tr:nth-of-type(odd) > * {
+    background-color: #f8f8f9;
+}
+
+.table tbody tr:hover > * {
+    background-color: #fcecf1;
+}
+
+/* =================================
+   LINKS
+================================= */
+
+a {
+    color: var(--dark-pink);
+    transition: color 0.2s ease;
+}
+
+    a:hover {
+        color: #a95772;
+    }
+
+/* =================================
+   FORM INPUTS
+================================= */
+
+.form-control,
+.form-select {
+    border: 1px solid var(--medium-grey);
+    border-radius: 6px;
+    padding: 9px 12px;
+    background-color: var(--white);
+}
+
+    .form-control:focus,
+    .form-select:focus {
+        border-color: var(--pink);
+        box-shadow: 0 0 0 0.2rem rgba(232, 166, 184, 0.25);
+    }
+
+.form-label,
+.col-form-label {
+    color: var(--dark-grey);
+    font-weight: 500;
+}
+
+label {
+    font-weight: 500;
+}
+
+/* =================================
+   DROPDOWN MENUS
+================================= */
+
+.dropdown-menu {
+    border: 1px solid var(--medium-grey);
+    border-radius: 8px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+    padding: 10px;
+}
+
+.dropdown-item:hover {
+    background-color: var(--light-pink);
+    color: var(--dark-grey);
+}
+
+.dropdown-toggle {
+    color: var(--dark-grey);
+}
+
+/* =================================
+   FOOTER
+================================= */
+
+footer {
+    background-color: var(--light-pink);
+    border-top: 1px solid var(--pink);
+    color: var(--dark-grey);
+    padding: 20px 0;
+    margin-top: 40px;
+}
+
+/* =================================
+   RESPONSIVE DESIGN
+================================= */
+
+@media (max-width: 768px) {
+    .card {
+        padding-left: 15px !important;
+        padding-right: 15px !important;
+    }
+
+    h1 {
+        font-size: 1.8rem;
+    }
+
+    .table {
+        font-size: 0.9rem;
+    }
+}
+
+
+/* =================================
+   FIX FOOTER POSITION
+================================= */
+
+html, body {
+    min-height: 100%;
+}
+
+body {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+/* Allow the main content to expand */
+main {
+    flex: 1 0 auto;
+}
+
+/* Keep footer below all page content */
+footer {
+    position: static !important;
+    width: 100%;
+    bottom: auto;
+    white-space: normal;
+    line-height: normal;
+    flex-shrink: 0;
+    margin-top: auto;
+    padding: 20px 0;
+    background-color: var(--light-pink);
+    border-top: 1px solid var(--pink);
+}
